@@ -1,77 +1,33 @@
-# Project #11 — RAG Document Q&A
+# Document Q&A (RAG)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" />
-  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=chainlink&logoColor=white" />
-  <img src="https://img.shields.io/badge/ChromaDB-333?style=flat" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat" />
-</p>
+Upload PDF, DOCX or TXT files, ask a question, and get an answer that shows which source it came from.
 
-> Retrieval-Augmented Generation untuk pencarian dokumen SOP perusahaan dengan source attribution. Upload dokumen PDF/DOCX, tanyakan apa saja, dapatkan jawaban dengan referensi sumber.
+A learning project from June 2026, built with AI assistance.
 
----
+## What it does
 
-## Demo Langsung
+- Splits documents into chunks and searches them by meaning.
+- Shows a relevance score for each source.
+- Document manager, chat history and export.
 
-[![Deploy to Streamlit Cloud](https://img.shields.io/badge/Deploy-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://share.streamlit.io/deploy?repository=qurrrrsebastian-prog/rag-document-qa)
+## Good to know
 
-**Tech Stack:** `LangChain` · `ChromaDB` · `Google Gemini API` · `Streamlit`
+Answers can still be wrong, so check the source shown with each one.
 
----
+## Run it
 
-## Fitur
-
-| Fitur | Status |
-|-------|--------|
-| Upload dokumen PDF/DOCX/TXT | ✅ |
-| Chunking & embedding otomatis | ✅ |
-| Semantic search dengan ChromaDB | ✅ |
-| Source attribution (sumber kutipan) | ✅ |
-| Chat history | ✅ |
-| Tema gelap AVA purple | ✅ |
-
----
-
-## Cara Menjalankan
+The AI features need a free [Groq](https://console.groq.com) API key in `GROQ_API_KEY`.
 
 ```bash
-# 1. Clone repo
 git clone https://github.com/qurrrrsebastian-prog/rag-document-qa.git
 cd rag-document-qa
-
-# 2. Install dependencies
 pip install -r requirements.txt
-
-# 3. Set API key (Windows PowerShell)
-$env:GEMINI_API_KEY="your_api_key_here"
-
-# 4. Jalankan
+export GROQ_API_KEY="your_key"   # PowerShell: $env:GROQ_API_KEY="your_key"
 streamlit run app.py
 ```
 
-## Deploy ke Streamlit Cloud (GRATIS)
+## Built with
 
-1. Buka [share.streamlit.io](https://share.streamlit.io)
-2. Login dengan akun GitHub
-3. Klik **"New app"** → Pilih repo ini
-4. Tambahkan secret: `GEMINI_API_KEY`
-5. Klik **Deploy** → Dapat URL gratis!
+Python, Streamlit, Groq (Llama 3.3 70B), LangChain, ChromaDB, FastEmbed, SQLite
 
----
-
-## Struktur Project
-
-```
-rag-document-qa/
-├── app.py              # Main Streamlit app
-├── requirements.txt    # Dependencies
-├── .streamlit/
-│   └── config.toml    # AVA purple branding
-├── .gitignore
-└── LICENSE            # MIT License
-```
-
----
-
-**Dibuat oleh:** [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
+MIT License · [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
